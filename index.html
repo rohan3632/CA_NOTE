@@ -1,0 +1,941 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Computer Architecture – One Night Exam Sheet</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: Arial, sans-serif; background: #f0f4f8; color: #1a202c; font-size: 14px; }
+
+  .cover {
+    background: linear-gradient(135deg, #1a237e, #283593, #1565c0);
+    color: white; text-align: center; padding: 40px 20px;
+  }
+  .cover h1 { font-size: 2rem; font-weight: 900; letter-spacing: 1px; }
+  .cover p { margin-top: 8px; font-size: 1rem; opacity: 0.85; }
+  .badge { display: inline-block; background: #ffb300; color: #1a237e; font-weight: 800;
+    padding: 4px 16px; border-radius: 20px; margin-top: 12px; font-size: 0.9rem; }
+
+  .toc { background: white; margin: 16px auto; max-width: 900px; border-radius: 10px;
+    padding: 20px 28px; box-shadow: 0 2px 8px rgba(0,0,0,0.07); }
+  .toc h2 { color: #1a237e; font-size: 1.1rem; margin-bottom: 10px; border-bottom: 2px solid #e3e8f0; padding-bottom: 6px; }
+  .toc-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px,1fr)); gap: 6px; }
+  .toc a { display: block; background: #e8eaf6; color: #283593; padding: 7px 12px;
+    border-radius: 6px; text-decoration: none; font-weight: 600; font-size: 0.85rem;
+    border-left: 4px solid #3949ab; }
+  .toc a:hover { background: #c5cae9; }
+
+  .container { max-width: 900px; margin: 0 auto 40px; padding: 0 12px; }
+
+  .section { background: white; border-radius: 10px; margin-bottom: 20px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.07); overflow: hidden; }
+
+  .sec-header { padding: 14px 22px; display: flex; align-items: center; gap: 10px; }
+  .sec-header.lec1 { background: #1a237e; }
+  .sec-header.lec2 { background: #1b5e20; }
+  .sec-header.lec3 { background: #b71c1c; }
+  .sec-header.math { background: #4a148c; }
+  .sec-header h2 { color: white; font-size: 1.05rem; font-weight: 800; }
+  .sec-num { background: rgba(255,255,255,0.25); color: white; border-radius: 50%;
+    width: 32px; height: 32px; display: flex; align-items: center; justify-content: center;
+    font-weight: 900; font-size: 1rem; flex-shrink: 0; }
+
+  .sec-body { padding: 18px 22px; }
+
+  .topic { margin-bottom: 16px; }
+  .topic-title { font-weight: 800; color: #1a237e; font-size: 0.95rem;
+    border-left: 4px solid #3949ab; padding-left: 10px; margin-bottom: 6px; }
+  .topic-title.green { color: #1b5e20; border-color: #388e3c; }
+  .topic-title.red { color: #b71c1c; border-color: #c62828; }
+  .topic-title.purple { color: #4a148c; border-color: #7b1fa2; }
+
+  ul { padding-left: 18px; }
+  li { margin-bottom: 4px; line-height: 1.5; }
+  li strong { color: #1a237e; }
+
+  .box { border-radius: 8px; padding: 12px 16px; margin: 10px 0; }
+  .box.blue { background: #e8eaf6; border-left: 4px solid #3949ab; }
+  .box.green { background: #e8f5e9; border-left: 4px solid #388e3c; }
+  .box.red { background: #ffebee; border-left: 4px solid #c62828; }
+  .box.yellow { background: #fffde7; border-left: 4px solid #f9a825; }
+  .box.purple { background: #f3e5f5; border-left: 4px solid #7b1fa2; }
+  .box.orange { background: #fff3e0; border-left: 4px solid #e65100; }
+
+  .formula { background: #1a237e; color: #fff; border-radius: 8px;
+    padding: 12px 16px; font-family: 'Courier New', monospace; margin: 8px 0; font-size: 0.92rem; }
+  .formula span { color: #ffb300; font-weight: 800; }
+
+  .math-block { background: #4a148c; color: white; border-radius: 8px;
+    padding: 14px 18px; margin: 10px 0; }
+  .math-block .mt { color: #ce93d8; font-size: 0.8rem; text-transform: uppercase;
+    letter-spacing: 1px; margin-bottom: 6px; }
+  .math-block .mf { font-family: 'Courier New', monospace; font-size: 1rem; color: #fff176; }
+  .math-block .ms { font-size: 0.88rem; margin-top: 6px; color: #e1bee7; }
+
+  .solved { background: #f3e5f5; border: 2px solid #7b1fa2; border-radius: 8px; padding: 14px 18px; margin: 10px 0; }
+  .solved .sq { font-weight: 800; color: #4a148c; margin-bottom: 6px; }
+  .solved .sa { color: #1a1a1a; line-height: 1.7; }
+  .solved .sa code { background: #e1bee7; padding: 1px 5px; border-radius: 3px; font-size: 0.9rem; }
+
+  table { width: 100%; border-collapse: collapse; margin: 8px 0; font-size: 0.88rem; }
+  th { background: #283593; color: white; padding: 8px 10px; text-align: left; }
+  td { padding: 7px 10px; border-bottom: 1px solid #e3e8f0; }
+  tr:nth-child(even) td { background: #f5f7ff; }
+
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  @media(max-width: 600px) { .two-col { grid-template-columns: 1fr; } }
+
+  .tag { display: inline-block; padding: 2px 8px; border-radius: 10px; font-size: 0.75rem; font-weight: 700; }
+  .tag.imp { background: #ffb300; color: #1a237e; }
+  .tag.def { background: #e8eaf6; color: #3949ab; }
+  .tag.math-tag { background: #e8f5e9; color: #1b5e20; }
+
+  .divider { border: none; border-top: 2px dashed #e3e8f0; margin: 14px 0; }
+
+  .tip-box { background: #fffde7; border: 2px solid #ffb300; border-radius: 8px; padding: 12px 16px; margin: 10px 0; }
+  .tip-box strong { color: #e65100; }
+
+  .diagram-note { background: #e0f2f1; border-left: 4px solid #00897b; border-radius: 6px; padding: 10px 14px; margin: 8px 0; font-style: italic; color: #004d40; }
+</style>
+</head>
+<body>
+
+<div class="cover">
+  <h1>⚡ Computer Architecture — Exam Prep Sheet</h1>
+  <p>Lec 1 (Full) · Lec 2 (Slides 1–20) · Lec 3 (Slides 1–13)</p>
+  <div class="badge">🌙 ONE NIGHT COMPLETE GUIDE — THEORY + MATH + DIAGRAMS</div>
+</div>
+
+<div class="toc">
+  <h2>📋 Quick Navigation</h2>
+  <div class="toc-grid">
+    <a href="#lec1-sv">📌 Lec1: Structure vs Function</a>
+    <a href="#lec1-func">📌 Lec1: Functional Units</a>
+    <a href="#lec1-struct">📌 Lec1: Structural Units</a>
+    <a href="#lec1-evo">📌 Lec1: Evolution & Moore's Law</a>
+    <a href="#lec1-math">📐 Lec1: CPI / MIPS Math (Slide 9-10)</a>
+    <a href="#lec1-amdahl">📐 Lec1: Amdahl's Law Math</a>
+    <a href="#lec2-gp">📌 Lec2: GP Processor (diagram)</a>
+    <a href="#lec2-ic">📌 Lec2: Instruction Cycle (Slide 15)</a>
+    <a href="#lec2-hypo">📌 Lec2: Hypothetical Processor</a>
+    <a href="#lec2-int">📌 Lec2: Interrupts (Slide 15,18)</a>
+    <a href="#lec3-perf">📌 Lec3: Memory Performance</a>
+    <a href="#lec3-hier">📌 Lec3: Memory Hierarchy (diagram)</a>
+    <a href="#lec3-cache">📌 Lec3: Cache Principles</a>
+    <a href="#lec3-map">📌 Lec3: Mapping (Direct/Assoc)</a>
+  </div>
+</div>
+
+<div class="container">
+
+<!-- ===== LECTURE 1 ===== -->
+<div class="section" id="lec1-sv">
+  <div class="sec-header lec1">
+    <div class="sec-num">1</div>
+    <h2>LECTURE 1 — Structure vs Function &amp; Computer Architecture Basics</h2>
+  </div>
+  <div class="sec-body">
+
+    <div class="topic">
+      <div class="topic-title">① Structure vs Function (Slide 8) <span class="tag imp">IMPORTANT</span></div>
+      <div class="two-col">
+        <div class="box blue">
+          <strong>Structure</strong><br>
+          The way in which the components are <em>interrelated</em>.<br>
+          → How parts connect to each other physically/logically.
+        </div>
+        <div class="box green">
+          <strong>Function</strong><br>
+          The <em>operation</em> of each individual component as part of the structure.<br>
+          → What each part does.
+        </div>
+      </div>
+      <div class="box yellow">
+        <strong>Key idea:</strong> A computer is a complex hierarchical system. The designer deals with one level at a time. At each level: Structure + Function define how the system works.
+      </div>
+    </div>
+
+    <hr class="divider">
+
+    <div class="topic">
+      <div class="topic-title">Computer Architecture Definition</div>
+      <div class="box blue">
+        <strong>Computer Architecture = Instruction Set Architecture (ISA) + Machine Organization</strong>
+      </div>
+      <div class="two-col">
+        <div class="box blue">
+          <strong>ISA</strong> — attributes visible to the programmer:<br>
+          <ul>
+            <li>Organization of programmable storage</li>
+            <li>Data types &amp; data structures</li>
+            <li>Instruction set &amp; formats</li>
+            <li>Addressing modes</li>
+            <li>Exception handling</li>
+          </ul>
+        </div>
+        <div class="box green">
+          <strong>Machine Organization</strong> — implementation:<br>
+          <ul>
+            <li>Capabilities of functional units (ALU, registers)</li>
+            <li>How components are interconnected</li>
+            <li>Information flow between components</li>
+            <li>Control logic</li>
+          </ul>
+        </div>
+      </div>
+      <div class="tip-box">
+        <strong>Example:</strong> Whether a computer <em>has</em> a multiply instruction = Architectural issue (ISA).<br>
+        Whether that multiply uses a special unit or repeated addition = Organizational issue.
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Functional Units -->
+<div class="section" id="lec1-func">
+  <div class="sec-header lec1">
+    <div class="sec-num">2</div>
+    <h2>LECTURE 1 — Functional Units (Slides 9–10–11) <span style="color:#ffb300">★ EXAM FOCUS</span></h2>
+  </div>
+  <div class="sec-body">
+    <div class="topic">
+      <div class="topic-title">Four Functional Units (Slide 9-10) <span class="tag imp">SLIDE 9–10</span></div>
+      <div class="diagram-note">📊 Teacher said: Draw the Functional View diagram from Slide 9 + explain these 4 units</div>
+      <table>
+        <tr><th>Functional Unit</th><th>What it does</th><th>Examples</th></tr>
+        <tr><td><strong>Data Processing</strong></td><td>Perform arithmetic/logic on data</td><td>ALU, FPU</td></tr>
+        <tr><td><strong>Data Storage</strong></td><td>Short-term (registers) &amp; long-term (files/disk) storage</td><td>RAM, HDD, Registers</td></tr>
+        <tr><td><strong>Data Movement</strong></td><td>Move data between computer and outside (I/O) or remotely</td><td>I/O peripherals, data comms</td></tr>
+        <tr><td><strong>Control</strong></td><td>Manages all three above; interprets instructions from user/program</td><td>Control Unit (CU)</td></tr>
+      </table>
+      <div class="box blue">
+        <strong>Input/Output (I/O):</strong> When data moves to/from a directly connected device = I/O.<br>
+        <strong>Data Communications:</strong> When data moves to/from a remote device over a network.
+      </div>
+    </div>
+
+    <hr class="divider">
+
+    <div class="topic">
+      <div class="topic-title">Possible Operations (Slides 12–13)</div>
+      <table>
+        <tr><th>Figure</th><th>Operation</th><th>Description</th></tr>
+        <tr><td>Fig 1</td><td>Data Movement Device</td><td>Data moved from one peripheral/comms line to another</td></tr>
+        <tr><td>Fig 2</td><td>Data Storage Device</td><td>Data read/written between external environment &amp; storage</td></tr>
+        <tr><td>Fig 3</td><td>Data Processing (from storage)</td><td>Data already in storage is processed</td></tr>
+        <tr><td>Fig 4</td><td>Data Processing (en route)</td><td>Data is processed while moving between storage and external environment</td></tr>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- Structural Units -->
+<div class="section" id="lec1-struct">
+  <div class="sec-header lec1">
+    <div class="sec-num">3</div>
+    <h2>LECTURE 1 — Structural Units (Slides 15–16) <span style="color:#ffb300">★ EXAM FOCUS</span></h2>
+  </div>
+  <div class="sec-body">
+    <div class="topic">
+      <div class="topic-title">Four Main Structural Components <span class="tag imp">SLIDE 15–16</span></div>
+      <div class="diagram-note">📊 Teacher said: Draw Top-Level Structure diagram from Slide 16</div>
+      <table>
+        <tr><th>Component</th><th>Role</th></tr>
+        <tr><td><strong>CPU (Central Processing Unit)</strong></td><td>Controls operation of the computer &amp; performs data processing. Also called the "processor".</td></tr>
+        <tr><td><strong>Main Memory</strong></td><td>Stores data temporarily (volatile).</td></tr>
+        <tr><td><strong>I/O</strong></td><td>Moves data between the computer and its external environment.</td></tr>
+        <tr><td><strong>System Interconnection</strong></td><td>Provides communication among CPU, memory, I/O. Common example = System Bus.</td></tr>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- Evolution & Moore's Law -->
+<div class="section" id="lec1-evo">
+  <div class="sec-header lec1">
+    <div class="sec-num">4</div>
+    <h2>LECTURE 1 — Computer Evolution &amp; Moore's Law</h2>
+  </div>
+  <div class="sec-body">
+    <div class="topic">
+      <div class="topic-title">Generations of Computers</div>
+      <table>
+        <tr><th>Generation</th><th>Technology</th><th>Key Facts</th></tr>
+        <tr><td><strong>1st</strong></td><td>Vacuum Tubes</td><td>ENIAC — first general-purpose electronic digital computer (Univ. of Pennsylvania)</td></tr>
+        <tr><td><strong>2nd</strong></td><td>Transistors</td><td>Invented at Bell Labs 1947. Smaller, cheaper, less heat. Solid-state silicon device.</td></tr>
+        <tr><td><strong>3rd &amp; 4th</strong></td><td>Integrated Circuits (IC)</td><td>1958: IC invented. SSI → MSI → LSI → VLSI → ULSI. More components per chip over time.</td></tr>
+      </table>
+    </div>
+
+    <hr class="divider">
+
+    <div class="topic">
+      <div class="topic-title">Integrated Circuit Basics</div>
+      <div class="two-col">
+        <div class="box blue">
+          <strong>Gate:</strong> Implements a simple Boolean/logical function (AND, OR, NOT).<br><br>
+          <strong>Memory Cell:</strong> Stores 1 bit of data; can be in one of two stable states.
+        </div>
+        <div class="box blue">
+          <strong>Fabrication:</strong> Silicon wafer → divided into matrix of small areas → each area has identical circuit → broken into chips → packaged with pins.
+        </div>
+      </div>
+      <table>
+        <tr><th>Term</th><th>Full Name</th><th>Meaning</th></tr>
+        <tr><td>SSI</td><td>Small Scale Integration</td><td>Few gates per chip (early days)</td></tr>
+        <tr><td>MSI</td><td>Medium Scale Integration</td><td>More components</td></tr>
+        <tr><td>LSI</td><td>Large Scale Integration</td><td>Thousands of components</td></tr>
+        <tr><td>VLSI</td><td>Very Large Scale Integration</td><td>Millions of components</td></tr>
+        <tr><td>ULSI</td><td>Ultra Large Scale Integration</td><td>Billions of components</td></tr>
+      </table>
+    </div>
+
+    <hr class="divider">
+
+    <div class="topic">
+      <div class="topic-title">Moore's Law <span class="tag imp">KEY CONCEPT</span></div>
+      <div class="box yellow">
+        <strong>Moore's Law:</strong> The number of transistors on an integrated circuit doubles approximately every 18–24 months, while cost stays roughly the same.
+      </div>
+      <strong>Consequences of Moore's Law:</strong>
+      <ul>
+        <li>Cost per chip stays virtually unchanged → cost of logic and memory <strong>falls dramatically</strong></li>
+        <li>Components placed closer → shorter electrical paths → <strong>increased operating speed</strong></li>
+        <li>Computer becomes <strong>smaller and more portable</strong></li>
+        <li><strong>Reduced power and cooling requirements</strong></li>
+        <li>IC interconnections more reliable than solder connections</li>
+        <li>More circuitry on each chip → <strong>fewer inter-chip connections</strong></li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- MATH: CPI, MIPS -->
+<div class="section" id="lec1-math">
+  <div class="sec-header math">
+    <div class="sec-num">📐</div>
+    <h2>LECTURE 1 — MATH: CPI, MIPS, MFLOPS (Slides 9–10 teacher said)</h2>
+  </div>
+  <div class="sec-body">
+
+    <div class="topic">
+      <div class="topic-title purple">Key Formulas</div>
+
+      <div class="math-block">
+        <div class="mt">CPI — Cycles Per Instruction</div>
+        <div class="mf">CPI = Σ (CPI_i × I_i) / Σ I_i</div>
+        <div class="ms">where CPI_i = cycles for instruction type i, I_i = count of instruction type i</div>
+      </div>
+
+      <div class="math-block">
+        <div class="mt">Processor Time T</div>
+        <div class="mf">T = I_c × CPI × τ</div>
+        <div class="ms">I_c = total instruction count, τ = clock cycle time = 1/clock_rate</div>
+      </div>
+
+      <div class="math-block">
+        <div class="mt">Refined T (with memory)</div>
+        <div class="mf">T = I_c × (p + m×k) × τ</div>
+        <div class="ms">p = processor cycles per instruction, m = memory references, k = memory_cycle_time / processor_cycle_time</div>
+      </div>
+
+      <div class="math-block">
+        <div class="mt">MIPS Rate</div>
+        <div class="mf">MIPS = clock_rate / (CPI × 10⁶)</div>
+        <div class="ms">OR: MIPS = I_c / (Execution_time × 10⁶)</div>
+      </div>
+
+      <div class="math-block">
+        <div class="mt">MFLOPS</div>
+        <div class="mf">MFLOPS = floating_point_ops / (execution_time × 10⁶)</div>
+      </div>
+    </div>
+
+    <hr class="divider">
+
+    <div class="topic">
+      <div class="topic-title purple">✅ SOLVED EXAMPLE 1 — CPI from mix (Slide 34)</div>
+      <div class="solved">
+        <div class="sq">Q: Multi-cycle MIPS with 5 instruction types. Program mix: 50% Load(5c), 25% Store(4c), 15% R-type(4c), 8% Branch(3c), 2% Jump(3c). Find CPI.</div>
+        <div class="sa">
+          <strong>CPI = Σ (fraction × cycles)</strong><br>
+          = (0.50 × 5) + (0.25 × 4) + (0.15 × 4) + (0.08 × 3) + (0.02 × 3)<br>
+          = <code>2.50 + 1.00 + 0.60 + 0.24 + 0.06</code><br>
+          = <strong>CPI = 4.40</strong>
+        </div>
+      </div>
+    </div>
+
+    <div class="topic">
+      <div class="topic-title purple">✅ SOLVED EXAMPLE 2 — 400 MHz Processor (Slide 35) <span class="tag imp">EXAM QUESTION</span></div>
+      <div class="solved">
+        <div class="sq">Q: 400-MHz processor. Instruction mix: Integer(45000, 1 cycle), Data transfer(32000, 2 cycles), Floating point(15000, 2 cycles), Control(8000, 2 cycles). Total = 100,000 instructions. Find: effective CPI, MIPS rate, execution time.</div>
+        <div class="sa">
+          <strong>Step 1: Total cycles</strong><br>
+          = (45000×1) + (32000×2) + (15000×2) + (8000×2)<br>
+          = 45000 + 64000 + 30000 + 16000 = <code>155,000 cycles</code><br><br>
+
+          <strong>Step 2: CPI</strong> = 155,000 / 100,000 = <code>CPI = 1.55</code><br><br>
+
+          <strong>Step 3: Execution Time</strong> = Total cycles / Clock rate<br>
+          = 155,000 / (400 × 10⁶) = <code>3.875 × 10⁻⁴ seconds = 0.3875 ms</code><br><br>
+
+          <strong>Step 4: MIPS</strong> = Clock rate / (CPI × 10⁶)<br>
+          = 400×10⁶ / (1.55 × 10⁶) = <code>MIPS ≈ 258.06</code>
+        </div>
+      </div>
+    </div>
+
+    <div class="topic">
+      <div class="topic-title purple">✅ SOLVED EXAMPLE 3 — 4-type mix (Slide 37)</div>
+      <div class="solved">
+        <div class="sq">Q: 2 million instructions on 400-MHz processor. Mix: (A) 43%, 1 cycle; (B) 21%, 2 cycles; (C) 12%, 2 cycles; (D) 24%, 2 cycles. Find CPI and MIPS.</div>
+        <div class="sa">
+          <strong>CPI</strong> = (0.43×1) + (0.21×2) + (0.12×2) + (0.24×2)<br>
+          = 0.43 + 0.42 + 0.24 + 0.48 = <code>CPI = 1.57</code><br><br>
+          <strong>MIPS</strong> = 400 / 1.57 = <code>≈ 254.78 MIPS</code><br><br>
+          <strong>Execution Time</strong> = (2×10⁶ × 1.57) / (400×10⁶) = <code>≈ 7.85 ms</code>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Amdahl's Law -->
+<div class="section" id="lec1-amdahl">
+  <div class="sec-header math">
+    <div class="sec-num">📐</div>
+    <h2>LECTURE 1 — MATH: Amdahl's Law (Slides 41–46)</h2>
+  </div>
+  <div class="sec-body">
+
+    <div class="topic">
+      <div class="topic-title purple">Amdahl's Law — Concept</div>
+      <div class="box purple">
+        Proposed by <strong>Gene Amdahl</strong>. Deals with speedup using multiple processors vs single processor.<br><br>
+        A program has: fraction <strong>(1-f)</strong> that is <em>inherently serial</em>, and fraction <strong>f</strong> that is <em>infinitely parallelizable</em>.
+      </div>
+
+      <div class="math-block">
+        <div class="mt">Speedup with N processors (Parallel)</div>
+        <div class="mf">Speedup = 1 / [(1-f) + f/N]</div>
+        <div class="ms">As N→∞: Speedup_max = 1/(1-f) — there are DIMINISHING RETURNS</div>
+      </div>
+
+      <div class="math-block">
+        <div class="mt">Generalized Amdahl's Law (for any improvement)</div>
+        <div class="mf">Speedup = 1 / [(1-f) + f/S_e]</div>
+        <div class="ms">f = fraction of time using the enhanced feature, S_e = speedup of the enhanced feature</div>
+      </div>
+
+      <div class="box purple">
+        <strong>Two Key Conclusions:</strong><br>
+        1. When f is small → parallel processors have little effect.<br>
+        2. As N→∞, speedup is bounded by 1/(1-f) → diminishing returns.
+      </div>
+    </div>
+
+    <div class="topic">
+      <div class="topic-title purple">✅ SOLVED EXAMPLE — Floating Point Speedup (Slide 45) <span class="tag imp">EXAM QUESTION</span></div>
+      <div class="solved">
+        <div class="sq">Q: 40% of time is floating-point. New hardware speeds up FP by factor of 10. What is overall speedup?</div>
+        <div class="sa">
+          f = 0.40 (fraction using enhanced feature)<br>
+          S_e = 10 (speedup of that feature)<br><br>
+          <strong>Speedup = 1 / [(1 - 0.40) + 0.40/10]</strong><br>
+          = 1 / [0.60 + 0.04]<br>
+          = 1 / 0.64<br>
+          = <code><strong>Speedup ≈ 1.5625 ≈ 1.56×</strong></code><br><br>
+          Even though FP is 10× faster, <strong>total system only speeds up ~1.56×</strong> due to the remaining non-FP workload.
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== LECTURE 2 ===== -->
+<div class="section" id="lec2-gp">
+  <div class="sec-header lec2">
+    <div class="sec-num">5</div>
+    <h2>LECTURE 2 — GP Processor + Von Neumann Architecture <span style="color:#a5d6a7">★ DIAGRAM</span></h2>
+  </div>
+  <div class="sec-body">
+
+    <div class="topic">
+      <div class="topic-title green">Von Neumann Architecture (3 Key Concepts)</div>
+      <div class="box green">
+        <ol>
+          <li>Data and instructions stored in a <strong>single read–write memory</strong></li>
+          <li>Contents of memory are <strong>addressable by location</strong> (regardless of data type)</li>
+          <li>Execution occurs <strong>sequentially</strong> from one instruction to the next (unless modified)</li>
+        </ol>
+      </div>
+    </div>
+
+    <hr class="divider">
+
+    <div class="topic">
+      <div class="topic-title green">GP Processor Components &amp; Registers <span class="tag imp">DIAGRAM + EXPLAIN</span></div>
+      <div class="diagram-note">📊 Teacher said: Draw GP Processor diagram (Slides 7–8) and explain it</div>
+      <table>
+        <tr><th>Register</th><th>Full Name</th><th>Purpose</th></tr>
+        <tr><td><strong>MAR</strong></td><td>Memory Address Register</td><td>Specifies the address in memory for next read/write</td></tr>
+        <tr><td><strong>MBR</strong></td><td>Memory Buffer Register</td><td>Contains data to be written to / received from memory</td></tr>
+        <tr><td><strong>I/OAR</strong></td><td>I/O Address Register</td><td>Specifies a particular I/O device</td></tr>
+        <tr><td><strong>I/OBR</strong></td><td>I/O Buffer Register</td><td>Exchange data between an I/O module and CPU</td></tr>
+        <tr><td><strong>PC</strong></td><td>Program Counter</td><td>Holds address of next instruction to fetch</td></tr>
+        <tr><td><strong>IR</strong></td><td>Instruction Register</td><td>Holds the currently fetched instruction</td></tr>
+      </table>
+    </div>
+
+    <hr class="divider">
+
+    <div class="topic">
+      <div class="topic-title green">Types of Programming</div>
+      <div class="two-col">
+        <div class="box green"><strong>Hardwired Programming</strong><br>Logic is physically wired into hardware. Fast but inflexible.</div>
+        <div class="box green"><strong>Software Programming</strong><br>Instructions stored in memory. Flexible and reprogrammable.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Instruction Cycle -->
+<div class="section" id="lec2-ic">
+  <div class="sec-header lec2">
+    <div class="sec-num">6</div>
+    <h2>LECTURE 2 — Instruction Cycle (Slide 15 — teacher's key slide) <span style="color:#a5d6a7">★★ MOST IMPORTANT</span></h2>
+  </div>
+  <div class="sec-body">
+
+    <div class="topic">
+      <div class="topic-title green">Basic Instruction Cycle</div>
+      <div class="box green">
+        <strong>Instruction Cycle</strong> = the processing required for a single instruction.<br>
+        It has two basic steps: <strong>Fetch → Execute → (repeat)</strong>
+      </div>
+      <div class="tip-box">
+        <strong>How PC works:</strong> PC holds the address of the next instruction. After each fetch, PC auto-increments to point to the next instruction. If a jump/branch instruction is found, PC is set to the jump address instead.
+      </div>
+    </div>
+
+    <hr class="divider">
+
+    <div class="topic">
+      <div class="topic-title green">Instruction Cycle State Diagram — 7 States <span class="tag imp">SLIDE 15–16</span></div>
+      <div class="diagram-note">📊 Teacher said: Draw the Instruction Cycle State Diagram from Slide 15</div>
+      <table>
+        <tr><th>#</th><th>State</th><th>Abbrev.</th><th>What Happens</th></tr>
+        <tr><td>1</td><td>Instruction Address Calculation</td><td><strong>iac</strong></td><td>Determine address of next instruction to execute</td></tr>
+        <tr><td>2</td><td>Instruction Fetch</td><td><strong>if</strong></td><td>Read instruction from memory into processor</td></tr>
+        <tr><td>3</td><td>Instruction Operation Decoding</td><td><strong>iod</strong></td><td>Analyze instruction to determine operation &amp; operands</td></tr>
+        <tr><td>4</td><td>Operand Address Calculation</td><td><strong>oac</strong></td><td>Determine address of each source operand</td></tr>
+        <tr><td>5</td><td>Operand Fetch</td><td><strong>of</strong></td><td>Fetch each operand from memory or register</td></tr>
+        <tr><td>6</td><td>Data Operation</td><td><strong>do</strong></td><td>Perform the operation indicated by the instruction</td></tr>
+        <tr><td>7</td><td>Operand Store</td><td><strong>os</strong></td><td>Write result to destination operand location</td></tr>
+      </table>
+    </div>
+
+    <hr class="divider">
+
+    <div class="topic">
+      <div class="topic-title green">Four Categories of Instruction Actions (Slide 11)</div>
+      <table>
+        <tr><th>Category</th><th>Description</th></tr>
+        <tr><td><strong>Processor-Memory</strong></td><td>Data transferred between processor and memory</td></tr>
+        <tr><td><strong>Processor-I/O</strong></td><td>Data transferred between processor and a peripheral via I/O module</td></tr>
+        <tr><td><strong>Data Processing</strong></td><td>Arithmetic or logic operation on data</td></tr>
+        <tr><td><strong>Control</strong></td><td>Alter the sequence of execution (jumps, branches)</td></tr>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- Hypothetical Processor -->
+<div class="section" id="lec2-hypo">
+  <div class="sec-header lec2">
+    <div class="sec-num">7</div>
+    <h2>LECTURE 2 — Hypothetical Processor (Slides 13–14)</h2>
+  </div>
+  <div class="sec-body">
+    <div class="topic">
+      <div class="topic-title green">Key Idea</div>
+      <div class="box green">
+        A hypothetical (example) processor is used to illustrate how real processors work. It has a simplified register set and instruction format to demonstrate fetch-execute cycles concretely.
+      </div>
+      <div class="diagram-note">📊 Teacher said: Study the Hypothetical Processor diagram from Slides 13–14</div>
+      <div class="box green">
+        <strong>Typical registers in a simple processor:</strong>
+        <ul>
+          <li><strong>PC</strong> — Program Counter</li>
+          <li><strong>IR</strong> — Instruction Register</li>
+          <li><strong>MAR</strong> — Memory Address Register</li>
+          <li><strong>MBR</strong> — Memory Buffer Register</li>
+          <li><strong>AC</strong> — Accumulator (general purpose result register)</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Interrupts -->
+<div class="section" id="lec2-int">
+  <div class="sec-header lec2">
+    <div class="sec-num">8</div>
+    <h2>LECTURE 2 — Interrupts (Slides 15, 18) <span style="color:#a5d6a7">★ TEACHER HIGHLIGHTED</span></h2>
+  </div>
+  <div class="sec-body">
+
+    <div class="topic">
+      <div class="topic-title green">What is an Interrupt? <span class="tag imp">IMPORTANT</span></div>
+      <div class="box green">
+        An <strong>interrupt</strong> is a mechanism by which other modules (I/O, memory) can interrupt the normal sequential processing of the processor.<br><br>
+        <strong>Purpose:</strong> Improve processing efficiency — processor doesn't have to wait for slow I/O operations.
+      </div>
+    </div>
+
+    <hr class="divider">
+
+    <div class="topic">
+      <div class="topic-title green">Program Flow — With vs Without Interrupts <span class="tag imp">SLIDE 18</span></div>
+      <div class="diagram-note">📊 Teacher said: Draw comparison diagram (Slide 18) — program flow with and without interrupt</div>
+      <div class="two-col">
+        <div class="box red">
+          <strong>WITHOUT Interrupt:</strong><br>
+          CPU sends write command to I/O → CPU <em>waits</em> (wastes time) until I/O finishes → CPU continues.<br>
+          ❌ CPU is idle during I/O = Inefficient
+        </div>
+        <div class="box green">
+          <strong>WITH Interrupt:</strong><br>
+          CPU sends write command to I/O → CPU <em>continues other work</em> → I/O sends interrupt signal when done → CPU handles result.<br>
+          ✅ CPU is productive while I/O works = Efficient
+        </div>
+      </div>
+    </div>
+
+    <hr class="divider">
+
+    <div class="topic">
+      <div class="topic-title green">Instruction Cycle with Interrupt (Slides 19–20)</div>
+      <div class="box green">
+        <strong>Modified cycle:</strong><br>
+        Fetch → Execute → <strong>Check for Interrupt</strong> → if interrupt pending: save state, service interrupt, restore state → next fetch<br><br>
+        <strong>Interrupt Handling Steps:</strong>
+        <ol>
+          <li>Save state (PC and other registers) of current program</li>
+          <li>Set PC to address of interrupt service routine (ISR)</li>
+          <li>Execute ISR</li>
+          <li>Restore saved state</li>
+          <li>Resume interrupted program</li>
+        </ol>
+      </div>
+    </div>
+
+    <hr class="divider">
+
+    <div class="topic">
+      <div class="topic-title green">Multiple Interrupts — Nested (Slide 23 &amp; diagram)</div>
+      <div class="diagram-note">📊 Teacher said: Draw Nested Interrupt diagram + Slide 18 diagram</div>
+      <div class="two-col">
+        <div class="box green">
+          <strong>Sequential (Disabled):</strong><br>
+          While processing one interrupt, all other interrupts are disabled. After ISR completes, check for pending interrupts.<br>
+          Simple but can delay urgent interrupts.
+        </div>
+        <div class="box green">
+          <strong>Nested (Priority-based):</strong><br>
+          Higher-priority interrupts can interrupt a lower-priority ISR.<br>
+          More complex but better for real-time systems.
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== LECTURE 3 ===== -->
+<div class="section" id="lec3-perf">
+  <div class="sec-header lec3">
+    <div class="sec-num">9</div>
+    <h2>LECTURE 3 — Memory Performance (Slides 1–3)</h2>
+  </div>
+  <div class="sec-body">
+
+    <div class="topic">
+      <div class="topic-title red">Three Memory Performance Parameters <span class="tag imp">IMPORTANT</span></div>
+      <table>
+        <tr><th>Parameter</th><th>Definition</th><th>Note</th></tr>
+        <tr><td><strong>Access Time (Latency)</strong></td><td>Time to perform a read/write operation (for RAM). For non-random: time to position read/write mechanism.</td><td>Shorter = faster</td></tr>
+        <tr><td><strong>Memory Cycle Time</strong></td><td>Access time + additional time before a 2nd access can begin (for transients to die out or data regeneration).</td><td>Applies to RAM</td></tr>
+        <tr><td><strong>Transfer Rate</strong></td><td>Rate at which data can be transferred in/out of a memory unit. For RAM = 1 / (cycle time).</td><td>Higher = faster</td></tr>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- Memory Hierarchy -->
+<div class="section" id="lec3-hier">
+  <div class="sec-header lec3">
+    <div class="sec-num">10</div>
+    <h2>LECTURE 3 — Memory Hierarchy (Slide 4) <span style="color:#ef9a9a">★ DIAGRAM + EXPLANATION</span></h2>
+  </div>
+  <div class="sec-body">
+
+    <div class="topic">
+      <div class="topic-title red">Memory Hierarchy Principles <span class="tag imp">SLIDE 4</span></div>
+      <div class="diagram-note">📊 Teacher said: Draw Memory Hierarchy diagram (Slide 4) + explain capacity, cost, speed trade-offs</div>
+      <div class="box red">
+        <strong>Three key trade-offs:</strong>
+        <ul>
+          <li>Faster access time → <strong>Greater cost per bit</strong></li>
+          <li>Greater capacity → <strong>Smaller cost per bit</strong></li>
+          <li>Greater capacity → <strong>Slower access time</strong></li>
+        </ul>
+      </div>
+      <table>
+        <tr><th>Level (Top→Bottom)</th><th>Type</th><th>Speed</th><th>Cost</th><th>Capacity</th></tr>
+        <tr><td>Level 1</td><td><strong>CPU Registers</strong></td><td>Fastest</td><td>Highest</td><td>Smallest</td></tr>
+        <tr><td>Level 2</td><td><strong>Cache Memory (L1/L2/L3)</strong></td><td>Very Fast</td><td>High</td><td>Small (KB–MB)</td></tr>
+        <tr><td>Level 3</td><td><strong>Main Memory (RAM)</strong></td><td>Fast</td><td>Medium</td><td>Medium (GB)</td></tr>
+        <tr><td>Level 4</td><td><strong>Disk / SSD</strong></td><td>Slow</td><td>Low</td><td>Large (TB)</td></tr>
+        <tr><td>Level 5</td><td><strong>Optical / Tape</strong></td><td>Slowest</td><td>Lowest</td><td>Largest</td></tr>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- Cache Principles -->
+<div class="section" id="lec3-cache">
+  <div class="sec-header lec3">
+    <div class="sec-num">11</div>
+    <h2>LECTURE 3 — Cache Memory Principles &amp; Organization (Slides 5–10)</h2>
+  </div>
+  <div class="sec-body">
+
+    <div class="topic">
+      <div class="topic-title red">How Cache Works <span class="tag imp">SLIDE 5–6</span></div>
+      <div class="diagram-note">📊 Teacher said: Draw Cache Read Operation diagram (Slide 8) + Working Principle (Slide 8)</div>
+      <div class="box red">
+        <ol>
+          <li>Processor attempts to read a memory word.</li>
+          <li><strong>Check cache:</strong> Is the word in cache? (Cache Hit)</li>
+          <li>If <strong>HIT</strong>: word is delivered directly to processor from cache. ✅ Fast!</li>
+          <li>If <strong>MISS</strong>: fetch the entire <em>block</em> from main memory into cache, then deliver the word to processor.</li>
+        </ol>
+        <br>
+        <strong>Why does this work?</strong> → <strong>Locality of Reference</strong><br>
+        If you access a memory location, you'll likely access the same location or nearby locations soon again.
+      </div>
+    </div>
+
+    <hr class="divider">
+
+    <div class="topic">
+      <div class="topic-title red">Cache Organization — Elements of Cache Design (Slide 10)</div>
+      <table>
+        <tr><th>Design Element</th><th>Options / Notes</th></tr>
+        <tr><td><strong>Cache Addresses</strong></td><td>Logical (virtual) vs Physical. MMU translates virtual → physical.</td></tr>
+        <tr><td><strong>Cache Size</strong></td><td>Larger cache = better hit rate but higher cost</td></tr>
+        <tr><td><strong>Mapping Function</strong></td><td>Direct, Associative, Set-Associative</td></tr>
+        <tr><td><strong>Replacement Algorithm</strong></td><td>LRU, FIFO, LFU</td></tr>
+        <tr><td><strong>Write Policy</strong></td><td>Write-through, Write-back</td></tr>
+        <tr><td><strong>Block Size</strong></td><td>Larger block = exploits locality but more transfer time if miss</td></tr>
+        <tr><td><strong>Number of Caches</strong></td><td>Single-level vs multi-level (L1, L2, L3)</td></tr>
+      </table>
+      <div class="box red">
+        <strong>MMU — Memory Management Unit:</strong> A hardware component in the CPU that translates virtual memory addresses (used by OS) into physical memory addresses in RAM.
+      </div>
+    </div>
+
+    <hr class="divider">
+
+    <div class="topic">
+      <div class="topic-title red">Replacement Algorithms (Slide 24–25)</div>
+      <div class="box red">
+        <em>Needed only for Associative and Set-Associative (Direct mapping has only one possible line).</em>
+      </div>
+      <table>
+        <tr><th>Algorithm</th><th>How it works</th><th>Note</th></tr>
+        <tr><td><strong>LRU</strong></td><td>Least Recently Used — replace the block not used for the longest time</td><td>Most effective; hardware tracks usage</td></tr>
+        <tr><td><strong>FIFO</strong></td><td>First-in-First-Out — replace the oldest block in cache</td><td>Simple but not optimal</td></tr>
+        <tr><td><strong>LFU</strong></td><td>Least Frequently Used — replace block with fewest accesses</td><td>Less common</td></tr>
+      </table>
+    </div>
+
+    <hr class="divider">
+
+    <div class="topic">
+      <div class="topic-title red">Write Policies (Slides 26–30)</div>
+      <div class="two-col">
+        <div class="box red">
+          <strong>Write-Through</strong><br>
+          Every write to cache is <em>simultaneously</em> written to main memory.<br>
+          ✅ Simple, consistent<br>
+          ❌ More memory traffic
+        </div>
+        <div class="box red">
+          <strong>Write-Back (Copy-back)</strong><br>
+          Only write to cache. Write to main memory only when the cache line is replaced (<em>dirty bit</em> tracks changes).<br>
+          ✅ Fewer memory writes<br>
+          ❌ More complex; risk of inconsistency
+        </div>
+      </div>
+      <div class="box yellow">
+        <strong>Cache Coherency Problem:</strong> When multiple processors share memory and each has its own cache, one processor updating its cache can leave other caches and main memory inconsistent.<br><br>
+        <strong>Solutions:</strong>
+        <ul>
+          <li>Bus watching with write-through</li>
+          <li>Hardware transparency</li>
+          <li>Non-cacheable memory</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Mapping Techniques -->
+<div class="section" id="lec3-map">
+  <div class="sec-header lec3">
+    <div class="sec-num">12</div>
+    <h2>LECTURE 3 — Cache Mapping Techniques (Slides 12–13) <span style="color:#ef9a9a">★ DIAGRAM</span></h2>
+  </div>
+  <div class="sec-body">
+
+    <div class="topic">
+      <div class="topic-title red">Three Mapping Techniques (Slide 12)</div>
+      <table>
+        <tr><th>Technique</th><th>How it works</th><th>Pros</th><th>Cons</th></tr>
+        <tr>
+          <td><strong>Direct Mapping</strong></td>
+          <td>Each main memory block maps to exactly ONE cache line.<br>Cache line = (block address) mod (number of cache lines)</td>
+          <td>Simple, fast, cheap</td>
+          <td>High conflict misses if two frequently used blocks map to same line</td>
+        </tr>
+        <tr>
+          <td><strong>Fully Associative</strong></td>
+          <td>Any block can go into ANY cache line. Tag compared with all cache lines simultaneously.</td>
+          <td>Flexible, no conflict misses</td>
+          <td>Complex, expensive hardware (parallel comparators for all lines)</td>
+        </tr>
+        <tr>
+          <td><strong>Set-Associative</strong></td>
+          <td>Cache divided into sets; each block maps to a specific SET but can go in ANY line within that set.<br>N-way = N lines per set.</td>
+          <td>Balance between direct &amp; fully associative</td>
+          <td>More complex than direct mapping</td>
+        </tr>
+      </table>
+    </div>
+
+    <hr class="divider">
+
+    <div class="topic">
+      <div class="topic-title red">Direct Mapping — Address Breakdown (Slide 13–17)</div>
+      <div class="diagram-note">📊 Teacher said: Draw Direct Mapping diagram (Slides 15–17) and the example (Slides 18–19)</div>
+      <div class="math-block" style="background:#b71c1c;">
+        <div class="mt">Address = Tag bits | Line/Index bits | Word/Offset bits</div>
+        <div class="mf">
+          Cache Line = (Block Number) mod (Number of Cache Lines)<br>
+          Tag = upper bits of block address used to verify correct data
+        </div>
+        <div class="ms">
+          • Line bits: log₂(number of cache lines)<br>
+          • Word bits: log₂(words per block)<br>
+          • Tag bits: remaining bits
+        </div>
+      </div>
+      <div class="box red">
+        <strong>Example structure:</strong> If cache has 128 lines and blocks of 16 words:<br>
+        Line field = 7 bits (2⁷=128), Word field = 4 bits (2⁴=16), Tag = remaining address bits.
+      </div>
+    </div>
+
+    <hr class="divider">
+
+    <div class="topic">
+      <div class="topic-title red">Set-Associative — 2-way (Slide 22–23)</div>
+      <div class="diagram-note">📊 Teacher said: Draw 2-way Set-Associative diagram (Slides 22–23)</div>
+      <div class="box red">
+        <strong>2-way Set Associative:</strong> Cache is divided into sets of 2 lines each. A block maps to a specific set (using index bits) but can occupy either of the 2 lines in that set.<br><br>
+        Address = Tag | Set Index | Word Offset<br>
+        Number of sets = Total cache lines / N (where N = associativity)
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Quick Summary Box -->
+<div class="section">
+  <div class="sec-header" style="background:#37474f;">
+    <div class="sec-num" style="background:rgba(255,255,255,0.2);">⚡</div>
+    <h2 style="color:white;">LAST-MINUTE QUICK RECAP — Read this just before exam</h2>
+  </div>
+  <div class="sec-body">
+    <div class="two-col">
+      <div>
+        <div class="box yellow">
+          <strong>🔑 Lec 1 Must-Know:</strong>
+          <ul>
+            <li>Computer Arch = ISA + Machine Organization</li>
+            <li>Structure = how components relate; Function = what they do</li>
+            <li>4 Functional units: Processing, Storage, Movement, Control</li>
+            <li>4 Structural units: CPU, Memory, I/O, Interconnection</li>
+            <li>Generations: Vacuum→Transistor→IC→VLSI</li>
+            <li>Moore's Law: transistor density doubles ~every 2 years</li>
+            <li>CPI = Σ(fraction × cycles); MIPS = Clock/(CPI×10⁶)</li>
+            <li>Amdahl: Speedup = 1/[(1-f) + f/S_e]</li>
+          </ul>
+        </div>
+      </div>
+      <div>
+        <div class="box green">
+          <strong>🔑 Lec 2 Must-Know:</strong>
+          <ul>
+            <li>Von Neumann: single memory for data+instructions, sequential execution</li>
+            <li>Registers: MAR, MBR, I/OAR, I/OBR, PC, IR</li>
+            <li>Instruction Cycle: iac→if→iod→oac→of→do→os</li>
+            <li>PC auto-increments; set to jump address on branch</li>
+            <li>Interrupt = mechanism to improve processor efficiency</li>
+            <li>With interrupt: CPU works while I/O runs (no waiting)</li>
+            <li>Nested interrupts = higher priority can interrupt lower priority ISR</li>
+          </ul>
+        </div>
+        <div class="box red" style="margin-top:12px;">
+          <strong>🔑 Lec 3 Must-Know (Slides 1–13):</strong>
+          <ul>
+            <li>Memory params: Access time, Cycle time, Transfer rate</li>
+            <li>Hierarchy: Registers→Cache→RAM→Disk (fast→slow, small→large)</li>
+            <li>Cache: if HIT→fast; if MISS→load block from RAM</li>
+            <li>Locality of reference = reason cache works</li>
+            <li>3 mapping: Direct (simple), Associative (flexible), Set-Associative (hybrid)</li>
+            <li>Direct: Line = Block mod N_lines</li>
+            <li>Replacement: LRU (best), FIFO, LFU</li>
+            <li>Write-through vs Write-back (dirty bit)</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="tip-box" style="margin-top:16px;">
+      <strong>📌 Teacher's Diagram Checklist (from your notes):</strong><br>
+      ☐ Functional View of Computer (Slide 9, Lec1)<br>
+      ☐ Top-Level Structure / Structural Units (Slide 16, Lec1)<br>
+      ☐ GP Processor diagram (Slide 7–8, Lec2)<br>
+      ☐ Instruction Cycle State Diagram (Slide 15, Lec2)<br>
+      ☐ Program flow WITH vs WITHOUT interrupt (Slide 18, Lec2)<br>
+      ☐ Nested Interrupt diagram (Lec2)<br>
+      ☐ Memory Hierarchy pyramid (Slide 4, Lec3)<br>
+      ☐ Cache Read Operation flowchart (Slide 8, Lec3)<br>
+      ☐ Direct Mapping diagram (Slides 15–17, Lec3)<br>
+      ☐ 2-way Set-Associative diagram (Slide 22–23, Lec3)
+    </div>
+  </div>
+</div>
+
+</div><!-- end container -->
+
+<div style="text-align:center; padding: 20px; color: #666; font-size: 0.85rem;">
+  Good luck on your exam! 💪 — Computer Architecture Prep Sheet
+</div>
+
+</body>
+</html>
